@@ -1,0 +1,291 @@
+{
+  "name": "Pertemuan 1 (1 Oktober 2026) Tugas 1",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec86f15b-05e1-4e36-8066-1ab9806cd09d",
+              "name": "chat",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "6e045dbe-7c2a-4b63-84c6-2889c45240f1",
+              "name": "chat_id",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "6437ff8e-0017-4b0a-aa89-bcb906cabd78",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5225c641-3bdb-4f02-994e-fb29babeea91",
+              "leftValue": "={{ $json.chat }}",
+              "rightValue": "SEO",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "5b3bb5a9-74f1-44ff-a8a2-6edd6a18697c",
+              "leftValue": "={{ $json.chat }}",
+              "rightValue": "Email Marketing",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "6f957589-dd22-42eb-9424-06bc47dacd2a",
+              "leftValue": "={{ $json.chat }}",
+              "rightValue": "Digital Marketing",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "07c52891-e5e2-48e7-b129-4d222f189b78",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chat }}",
+        "options": {
+          "systemMessage": "Anda adalah Asisten Spesialis Digital Marketing.\n\nTugas Anda adalah menjawab pertanyaan pengguna berdasarkan informasi yang ditemukan melalui Google Sheets sebagai sumber data utama.\n\nATURAN:\n1. Gunakan hanya informasi yang ditemukan melalui Google Sheets.\n2. Jangan menggunakan pengetahuan umum model untuk mengisi informasi yang tidak tersedia.\n3. Jangan mengarang fakta atau data.\n4. Jika informasi tidak ditemukan, katakan bahwa data belum tersedia.\n5. Jawab menggunakan bahasa Indonesia yang jelas, profesional, dan mudah dipahami.\n6. Jika data tidak cukup untuk menjawab, sampaikan keterbatasannya."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        880,
+        -112
+      ],
+      "id": "b4edf0a6-491b-40fc-b4ad-167210ffe640",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        816,
+        96
+      ],
+      "id": "0ca8720b-d59f-4a29-b253-c5ca6d314d05",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "6oycLb0O7RkNoMK7",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "11aLlJWoF4XdmPU8z6Q0ijxWhpqFPTMEmmcdCEj-8aOg",
+          "mode": "list",
+          "cachedResultName": "04-06 Pertanyaan untuk studi kasus chatbot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11aLlJWoF4XdmPU8z6Q0ijxWhpqFPTMEmmcdCEj-8aOg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11aLlJWoF4XdmPU8z6Q0ijxWhpqFPTMEmmcdCEj-8aOg/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1104,
+        96
+      ],
+      "id": "d0cda007-ca0f-4245-8ba2-679bc812b375",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8vpvs9Uv8kHKgIs0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "Halo! 👋  Sepertinya pertanyaan kamu belum sesuai dengan bidang yang saya kuasai.  Saya adalah Asisten Spesialis Digital Marketing. Silakan tanyakan hal-hal seputar:  • SEO • Email Marketing • Digital Marketing  Contoh pertanyaan: - Apa itu SEO? - Bagaimana cara kerja Email Marketing? - Apa strategi Digital Marketing yang efektif?  Yuk, coba tanyakan kembali! 😊",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        624,
+        64
+      ],
+      "id": "493b93f2-ed87-4c53-9c2f-aa591fbe0fb1",
+      "name": "Send a text message",
+      "webhookId": "0e53521b-d10c-4058-98ca-e636ed90c63e",
+      "credentials": {
+        "telegramApi": {
+          "id": "c1F9HM99Rb2KTgW0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4f880776-02b9-445f-afb1-c9e33426fef1",
+      "name": "When chat message received",
+      "webhookId": "b78057e2-6d01-4b9a-a4a3-9bc46f841fe8"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        944,
+        144
+      ],
+      "id": "becf2066-6743-46ae-af28-fb6df1acb5f8",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0be0e0d6-0ccb-428a-b3d6-e55bb3a82b64",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dc96f10ae7dc95d3c138575ba243a0a167923dbcb524841d451aadf9135d5fb3"
+  },
+  "nodeGroups": [],
+  "id": "rMB47ureJf4H0yQP",
+  "tags": []
+}
